@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpeza Profissional - Landing Page</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Nunito&display=swap">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+        :root{
+            --gap: 1.25rem;
+            --accent:#2e2808; /* Cor escura base (quase preto) */
+            --dark: #ffffff; /* Cor de texto em fundos escuros */
+            --muted: #c4c4c4; /* Cor para textos secundários */
+            --primary-color: #fad418; /* Cor Primária (Amarelo) */
+            --secondary-color: #ffeb6b; /* Cor Secundária (Amarelo Claro) */
+            --text-dark: #333; /* Cor para texto em fundos claros */
+            --radius: 10px;
+        }
+
+        /* RESET e TIPOGRAFIA */
+        *{box-sizing:border-box}
+        body{
+            font-family: "Fredoka", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            margin:0; 
+            color: var(--text-dark);
+            line-height:1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--text-dark);
+        }
+
+        /* Defina um padding vertical padrão maior para todas as seções */
+        section {
+            padding: 100px 0; 
+        }
+
+        /* layout container */
+        .container{max-width:1200px; margin:0 auto; padding:0 1.5rem}
+
+        /* UTILITY BUTTONS (Para consistência) */
+        .btn{display:inline-block; padding:.55rem .9rem; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid transparent}
+        .btn.primary{background:var(--accent); color:#fff}
+        .btn.ghost{background:transparent; color:var(--accent); border-color:var(--accent)}
+
+        /* ========================================================================= */
+        /* 1. NAV (Barra de Navegação) */
+        /* ========================================================================= */
+
+        header.site-nav{
+            background-color: var(--primary-color);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-row{
+            display:flex; 
+            align-items:center; 
+            justify-content:space-between; 
+            gap:var(--gap);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* logo */
+        .logo{
+            display:flex; 
+            align-items:center; 
+            gap:.5rem; 
+            font-weight:700; 
+            font-size:1.5rem;
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            color: var(--accent);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(46, 40, 8, 0.1);
+            border-radius: 6px;
+        }
+
+        .nav-links li a i {
+            margin-right: 5px; 
+        }
+
+        /* Botão de Ação */
+        .action-button {
+            background-color: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-left: 15px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .action-button:hover {
+            background-color: #4a410b;
+        }
+
+
+        /* ========================================================================= */
+        /* 2. HERO (Cabeçalho Principal) */
+        /* ========================================================================= */
+
+        .hero-section {
+            min-height: 80vh; 
+            display: flex;
+            align-items: center;
+            padding: 0;
+            background-image: url("assets/img/Interior-decoration-design2.webp");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-grid{
+            display:grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap:4rem; 
+            align-items:center;
+            width: 100%;
+        }
+
+        .hero-content h1{
+            color: var(--primary-color); 
+            font-size:3em;
+            margin:0 0 .75rem
+        }
+        
+        .hero-content p{
+            color: var(--text-dark); 
+            margin:0 0 1rem;
+            font-size: 1.1em;
+        }
+        
+        .hero-actions{
+            display:flex; 
+            gap:.75rem; 
+            align-items:center
+        }
+
+        .hero-image-container{
+            display:flex; 
+            justify-content:center;
+        }
+        
+        .hero-img{
+            max-width: 400px;
+            height:auto; 
+            border-radius:var(--radius); 
+            box-shadow:0 10px 40px rgba(46, 40, 8, 0.1);
+        }
+        
+        .hero-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .hero-button:hover {
+            background-color: #4a410b;
+        }
+        
+        /* ========================================================================= */
+        /* 3. SOBRE NÓS (About Us) */
+        /* ========================================================================= */
+
+        .about-us-section {
+            padding: 120px 0;
+            background-color: #f4f4f4;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .about-header h2 {
+            font-size: 3em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .about-header p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-story-content h3 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-story-content p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .story-img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-btn {
+            margin-top: 10px;
+            background-color: var(--secondary-color);
+            color: var(--secondary-color) !important;
+        }
+
+        .about-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Grade de Valores (Cards Simples) */
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+            padding: 50px 0;
+            margin-bottom: 80px;
+        }
+
+        .value-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .value-icon-small {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .value-card h4 {
+            font-size: 1.4em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: #777;
+        }
+
+        /* Seção da Equipe */
+        .about-team {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .about-team h3 {
+            font-size: 2.5em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .about-team p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 4px solid var(--secondary-color);
+        }
+
+        .team-member h5 {
+            font-size: 1.3em;
+            color: var(--accent);
+            margin: 0 0 5px 0;
+        }
+
+        .team-member span {
+            display: block;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+
+        /* ========================================================================= */
+        /* 4. OFFER (O Que Oferecemos) */
+        /* ========================================================================= */
+
+        .offer-section {
+            padding: 120px 5%;
+            background-color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .offer-header {
+            margin-bottom: 50px;
+        }
+
+        .offer-header h2 {
+            font-size: 3em;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .offer-header p {
+            font-size: 1.2em;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .offer-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .offer-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(33.333% - 20px);
+            max-width: 350px;
+            min-height: 350px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .offer-icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .offer-card h3 {
+            font-size: 1.6em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .offer-card p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .offer-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .offer-link:hover {
+            color: #4a410b;
+        }
+        
+        
+        /* ========================================================================= */
+        /* 5. MISSÃO E VALORES (Carrossel) */
+        /* ========================================================================= */
+        
+        .mission-values-section {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .full-width-bg {
+            background-image: url('https://picsum.photos/1920/1080?random=10'); /* Exemplo: SUBSTITUIR URL */
+            background-size: cover;
+            background-position: center center;
+            color: #fff;
+        }
+
+        .full-width-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+
+        .mission-values-content-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .mission-values-section h2 {
+            font-size: 3.5em;
+            color: inherit;
+            margin-bottom: 60px;
+        }
+
+        /* Container do Carrossel (Viewport) */
+        .values-carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+        }
+
+        /* Container de Transição */
+        .values-carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Estilo do Item Individual (Slide) */
+        .carousel-item {
+            flex-shrink: 0;
+            width: 100%;
+            padding: 70px;
+            text-align: center;
+            min-height: 450px;
+        }
+
+        .value-icon {
+            font-size: 4em;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .carousel-item h3 {
+            font-size: 1.8em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .carousel-item p {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Controles de Navegação (Setas) */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.8em;
+            border-radius: 5px;
+            opacity: 0.8;
+            transition: opacity 0.3s, background-color 0.3s;
+        }
+
+        .carousel-control:hover {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Indicadores (Pontos) */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .indicator.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        
+        /* ========================================================================= */
+        /* 6. CLIENTES (Exemplo de Grid) */
+        /* ========================================================================= */
+        
+        .clients{
+            text-align: center;
+            padding: 80px 0;
+            background-color: #343434;
+            color: white;
+        }
+        .clients h2{
+            font-size: 2.5em; 
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .clients-grid{
+            display:grid; 
+            grid-template-columns:repeat(3,1fr); 
+            gap:30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .client-card{
+            background:#fff; 
+            border-radius:10px; 
+            overflow:hidden; 
+            display:flex; 
+            flex-direction:column; 
+            align-items:stretch; 
+            box-shadow:0 6px 18px rgba(11,18,32,0.1);
+        }
+        
+        .client-card img{
+            width:100%; 
+            height:220px; 
+            object-fit:cover; 
+            display:block;
+            transition:transform .35s ease
+        }
+        
+        .client-card:hover img{
+            transform:scale(1.05)
+        }
+        
+        .client-card figcaption{
+            padding:.8rem 1rem; 
+            font-size:.95rem; 
+            color:var(--accent); 
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* ========================================================================= */
+        /* 7. CONTACTO (Formulário e Imagem) */
+        /* ========================================================================= */
+
+        .contact-section {
+            padding: 120px 5%;
+            background-color: #f8f8f8;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .contact-form-wrapper {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 2.5em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .contact-form-wrapper p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            background-color: #fff;
+        }
+
+        .submit-button {
+            padding: 14px 25px;
+            background-color: var(--primary-color);
+            color: var(--accent);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .submit-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .contact-info-wrapper {
+            flex: 1;
+            max-width: 550px;
+            padding-top: 50px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .contact-details i {
+            color: var(--primary-color);
+        }
+
+        /* ========================================================================= */
+        /* 8. TERMOS DE UTILIZAÇÃO (Legal Page) */
+        /* ========================================================================= */
+
+        .terms-section {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .terms-header h2 {
+            font-size: 3em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .last-updated {
+            font-style: italic;
+            color: #888;
+        }
+
+        .terms-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .term-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-left: 5px solid var(--secondary-color);
+            background-color: #fcfcfc;
+            border-radius: 5px;
+        }
+
+        .term-item h3 {
+            font-size: 1.6em;
+            color: var(--accent);
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+
+        .term-item p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .final-note {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ========================================================================= */
+        /* 9. POLÍTICA DE PRIVACIDADE (Legal Page) */
+        /* ========================================================================= */
+
+        .privacy-section {
+            padding: 100px 0;
+            background-color: #fcfcfc;
+        }
+
+        .privacy-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .privacy-header h2 {
+            font-size: 3em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .privacy-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .privacy-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-left: 5px solid var(--primary-color);
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .privacy-item h3 {
+            font-size: 1.6em;
+            color: var(--accent);
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+
+        .privacy-item h4 {
+            font-size: 1.3em;
+            color: #444;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .privacy-item p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .privacy-item ul {
+            list-style-type: disc;
+            margin-left: 25px;
+            color: #555;
+        }
+
+
+        /* ========================================================================= */
+        /* 10. FOOTER (Rodapé) */
+        /* ========================================================================= */
+
+        .main-footer {
+            background-color: rgb(57, 57, 57);
+            color: #ffffff;
+            padding: 80px 5%;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex-basis: 200px;
+            flex-grow: 1;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .footer-logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .footer-column h3 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #cccccc;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #bdbdbd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.3em;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            text-align: center;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--accent);
+        }
+
+
+        /* ========================================================================= */
+        /* 11. RESPONSIVIDADE GERAL */
+        /* ========================================================================= */
+
+        /* NAV MOBILE */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; order: 1; }
+            .nav-links, .action-button { display: none; }
+            .nav-links.active { /* ... Estilos mobile para menu aberto ... */ }
+            .nav-links.active ul { flex-direction: column; padding: 0; }
+            .nav-links.active li { text-align: center; border-bottom: 1px solid rgba(46, 40, 8, 0.1); }
+            .nav-right.active .action-button { display: block; width: calc(100% - 40px); margin: 10px 20px 20px; padding: 12px; }
+            .nav-right.active { display: block; width: 100%; }
+        }
+
+        /* HERO MOBILE */
+        @media (max-width: 800px){
+            .hero-section { min-height: auto; padding: 60px 0; }
+            .hero-grid{ grid-template-columns:1fr; text-align:center; gap: 2rem; }
+            .hero-content{order:2}
+            .hero-image-container{order:1}
+            .hero-content h1{font-size:2.2em}
+            .hero-actions{justify-content:center}
+        }
+        
+        /* SOBRE NÓS MOBILE */
+        @media (max-width: 992px) {
+            .about-story-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-story-image { order: -1; }
+            .about-btn { display: block; margin: 20px auto 0; }
+            .about-values-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .about-header h2 { font-size: 2.2em; }
+            .about-values-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        /* OFERTAS MOBILE */
+        @media (max-width: 992px) {
+            .offer-card { flex-basis: calc(50% - 15px); }
+        }
+        @media (max-width: 600px) {
+            .offer-card { flex-basis: 100%; }
+            .offer-header h2 { font-size: 2em; }
+        }
+
+        /* MISSÃO/VALORES MOBILE */
+        @media (max-width: 992px) {
+            .mission-values-section h2 { font-size: 2.5em; }
+            .carousel-item { padding: 40px; }
+        }
+        @media (max-width: 600px) {
+            .mission-values-section h2 { font-size: 2em; }
+            .carousel-item { padding: 30px 20px; }
+            .carousel-control { display: none; }
+            .carousel-indicators { bottom: 10px; }
+        }
+        
+        /* CONTACTO MOBILE */
+        @media (max-width: 900px) {
+            .contact-container { flex-direction: column; gap: 30px; }
+            .contact-form-wrapper, .contact-info-wrapper { max-width: 100%; padding-top: 0; }
+        }
+
+        /* CLIENTES MOBILE */
+        @media (max-width: 800px){
+            .clients-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width: 480px){
+            .clients-grid{grid-template-columns:1fr}
+        }
+
+        /* LEGAL PAGES MOBILE (Termos e Privacidade) */
+        @media (max-width: 600px) {
+            .terms-header h2, .privacy-header h2 { font-size: 2em; }
+            .term-item, .privacy-item { padding: 15px; margin-bottom: 20px; }
+            .term-item h3, .privacy-item h3 { font-size: 1.3em; }
+        }
+
+        /* FOOTER MOBILE */
+        @media (max-width: 768px) {
+            .footer-column { flex-basis: 45%; }
+        }
+        @media (max-width: 576px) {
+            .footer-container { flex-direction: column; }
+            .footer-column { flex-basis: 100%; padding: 0; }
+            .info-column { order: -1; }
+            .contact-column { order: 1; }
+            .footer-column:not(.info-column) { text-align: center; }
+            .footer-column:not(.info-column) h3::after { margin: 5px auto 0; }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-nav">
+        <div class="nav-row">
+            <div class="logo">Clean house</div>
+            
+            <div class="nav-right">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links" id="nav-links">
+                    <ul>
+                        <li><a href="#hero"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="#about"><i class="fas fa-users"></i> Sobre Nós</a></li>
+                        <li><a href="#offers"><i class="fas fa-hand-holding-box"></i> Serviços</a></li>
+                        <li><a href="#mission"><i class="fas fa-lightbulb"></i> Valores</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#contact" class="action-button">Orçamento Grátis</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Limpeza Profissional que Transforma Ambientes.</h1>
+                    <p>
+                        A solução completa para manter sua casa ou escritório impecável. 
+                        Qualidade, sustentabilidade e o brilho que você merece.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="hero-button">Solicitar Orçamento</a>
+                        <a href="#offers" class="btn ghost">Ver Serviços</a>
+                    </div>
+                </div>
+                
+                <div class="hero-image-container">
+                    <img src="https://picsum.photos/400/300?random=1" alt="Materiais de Limpeza e Brilho" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-us-section" id="about">
+        <div class="container">
+            
+            <div class="about-header">
+                <h2>Nossa História de Brilho e Compromisso</h2>
+                <p>Mais do que limpar, transformamos ambientes e construímos confiança desde o nosso início.</p>
+            </div>
+
+            <div class="about-story-grid">
+                <div class="about-story-content">
+                    <h3>Onde Tudo Começou</h3>
+                    <p>
+                        Fundada em 2015 por <span style="font-weight: bold;">Ivanilson Salvador</span>, a Clean house nasceu da 
+                        paixão por criar espaços verdadeiramente limpos e saudáveis. Vimos a necessidade 
+                        de um serviço que combinasse <span style="font-weight: bold;">eficiência profissional</span> com <span style="font-weight: bold;">responsabilidade ecológica</span>, 
+                        e decidimos preencher essa lacuna no mercado.
+                    </p>
+                    <p>
+                        Ao longo dos anos, crescemos de uma pequena operação local para uma 
+                        empresa respeitada, mas nossa filosofia permanece a mesma: <span style="font-weight: bold;">cuidado, detalhe</span> e <span style="font-weight: bold;">respeito</span> pelo seu espaço e pelo planeta.
+                    </p>
+                    <a href="#mission" class="btn primary about-btn">Conheça Nossos Valores</a>
+                </div>
+                
+                <div class="about-story-image">
+                    <img src="https://picsum.photos/500/350?random=6" alt="Fundador ou Equipe Inicial" class="story-img">
+                </div>
+            </div>
+
+            <div class="about-values-grid">
+                
+                <div class="value-card">
+                    <i class="fas fa-recycle value-icon-small"></i>
+                    <h4>Sustentabilidade</h4>
+                    <p>Priorizamos produtos biodegradáveis e métodos que minimizam o impacto ambiental.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-user-shield value-icon-small"></i>
+                    <h4>Confiança e Segurança</h4>
+                    <p>Nossa equipe é treinada, segurada e dedicada a manter a máxima integridade no seu espaço.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-heart value-icon-small"></i>
+                    <h4>Foco no Cliente</h4>
+                    <p>Adaptamos nossos serviços às suas necessidades específicas, garantindo 100% de satisfação.</p>
+                </div>
+                
+            </div>
+
+            <div class="about-team">
+                <h3>Conheça Nossa Equipe</h3>
+                <p>Nossos profissionais são a alma da nossa empresa. Dedicação, paixão por limpeza e um sorriso garantido.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://picsum.photos/150/150?random=7" alt="Foto do CEO" class="member-photo">
+                        <h5>Miguel Pedro</h5>
+                        <span>Gerente de Operações</span>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://picsum.photos/150/150?random=8" alt="Foto da Líder da Equipe" class="member-photo">
+                        <h5>Paulo António</h5>
+                        <span>Líder de Qualidade</span>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://picsum.photos/150/150?random=9" alt="Foto do Representante" class="member-photo">
+                        <h5>Ricardo Abreu</h5>
+                        <span>Atendimento ao Cliente</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="offer-section" id="offers">
+        <div class="container">
+            <div class="offer-header">
+                <h2>O Que Nós Oferecemos?</h2>
+                <p>Conheça a nossa gama completa de serviços e soluções pensadas para atender às suas necessidades com máxima eficiência.</p>
+            </div>
+
+            <div class="offer-container">
+                
+                <div class="offer-card">
+                    <i class="fas fa-hand-sparkles offer-icon"></i>
+                    <h3>Limpeza Profunda</h3>
+                    <p>
+                        Serviço especializado para remover sujeira incrustada e revitalizar 
+                        ambientes que necessitam de atenção máxima.
+                    </p>
+                    <a href="#contact" class="offer-link">Saiba Mais &rarr;</a>
+                </div>
+
+                <div class="offer-card">
+                    <i class="fas fa-calendar-check offer-icon"></i>
+                    <h3>Manutenção Regular</h3>
+                    <p>
+                        Planos semanais ou quinzenais para manter seu espaço sempre impecável, 
+                        com o mínimo de esforço da sua parte.
+                    </p>
+                    <a href="#contact" class="offer-link">Saiba Mais &rarr;</a>
+                </div>
+
+                <div class="offer-card">
+                    <i class="fas fa-leaf offer-icon"></i>
+                    <h3>Produtos Ecológicos</h3>
+                    <p>
+                        Utilizamos apenas produtos de limpeza certificados, 
+                        seguros para você, sua família e o meio ambiente.
+                    </p>
+                    <a href="#contact" class="offer-link">Saiba Mais &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-values-section full-width-bg" id="mission">
+        <div class="mission-values-content-wrapper">
+            <h2>Nossa Missão e Valores</h2>
+            
+            <div class="values-carousel-container">
+                <div class="values-carousel" id="valuesCarousel">
+
+                    <div class="carousel-item active">
+                        <i class="fas fa-bullseye value-icon"></i>
+                        <h3>Missão</h3>
+                        <p>
+                            Oferecer serviços de limpeza de excelência, utilizando métodos 
+                            sustentáveis e produtos de alta qualidade, superando as expectativas 
+                            dos nossos clientes e contribuindo para um ambiente mais saudável.
+                        </p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <i class="fas fa-eye value-icon"></i>
+                        <h3>Visão</h3>
+                        <p>
+                            Ser reconhecida como a líder nacional em soluções de limpeza 
+                            responsável e inovadora, expandindo nosso alcance e mantendo 
+                            o foco inabalável na satisfação e confiança do cliente.
+                        </p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <i class="fas fa-handshake value-icon"></i>
+                        <h3>Integridade</h3>
+                        <p>
+                            Agir com honestidade e transparência em todas as nossas interações, 
+                            garantindo que todas as promessas sejam cumpridas.
+                        </p>
+                    </div>
+
+                    <div class="carousel-item">
+                        <i class="fas fa-leaf value-icon"></i>
+                        <h3>Sustentabilidade</h3>
+                        <p>
+                            Compromisso com o planeta, utilizando produtos ecológicos e 
+                            minimizando o nosso impacto ambiental em cada serviço.
+                        </p>
+                    </div>
+
+                </div>
+                
+                <button class="carousel-control prev" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-control next" aria-label="Próximo">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-indicators"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="clients">
+        <div class="container">
+            <h2>Alguns de Nossos Clientes</h2>
+            <div class="clients-grid">
+                
+                <figure class="client-card">
+                    <img src="data:image/jpeg;base64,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" alt="Escritório moderno">
+                    <figcaption>Grupo boa vida</figcaption>
+                </figure>
+                
+                <figure class="client-card">
+                    <img src="https://picsum.photos/400/220?random=3" alt="Consultório Médico">
+                    <figcaption>Clínica Médica</figcaption>
+                </figure>
+                
+                <figure class="client-card">
+                    <img src="https://picsum.photos/400/220?random=4" alt="Residência Familiar">
+                    <figcaption>Residência de Luxo</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+
+                <div class="contact-form-wrapper">
+                    <h2>Fale Conosco</h2>
+                    <p>Preencha o formulário abaixo e entraremos em contacto o mais breve possível para o seu orçamento.</p>
+
+                    <form action="#" method="POST" class="contact-form">
+                        
+                        <div class="form-group">
+                            <label for="name">Nome Completo</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Assunto</label>
+                            <input type="text" id="subject" name="subject">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">Enviar Mensagem</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-wrapper">
+                    <img src="./assets/img/tia-da-limpeza.png" alt="Pessoa a atender o telefone ou mapa de localização" class="contact-image">
+                    
+                    <div class="contact-details">
+                        <h3>Detalhes de Contacto</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> Morro-bento - Luanda</p>
+                        <p><i class="fas fa-phone"></i>945-435-733</p>
+                        <p><i class="fas fa-envelope"></i> ajuda@cleanhouse.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-column info-column">
+                <div class="footer-logo">Clean house</div>
+                <p>
+                    Sua parceira em serviços de limpeza com qualidade e responsabilidade ambiental.
+                </p>
+                <p class="copyright">&copy; 2025 Meu Site Limpeza. Todos os direitos reservados.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#about">Sobre Nós</a></li>
+                    <li><a href="#offers">Serviços</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Ajuda</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="privacy">Política de Privacidade</a></li>
+                    <li><a href="terms">Termos de Uso</a></li>
+                    <li><a href="#contact">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact-column">
+                <h3>Fale Conosco</h3>
+                <p>Email: contato@cleanhouse.com</p>
+                <p>Telefone: (+244) 945-435-733</p>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        // =========================================================================
+        // JS 1: NAVEGAÇÃO MOBILE
+        // =========================================================================
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navRight = document.querySelector('.nav-right');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navRight.classList.toggle('active');
+
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                menuToggle.setAttribute('aria-expanded', 'true');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768 && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    navRight.classList.remove('active');
+                    document.querySelector('.menu-toggle i').classList.remove('fa-times');
+                    document.querySelector('.menu-toggle i').classList.add('fa-bars');
+                }
+            });
+        });
+
+        // =========================================================================
+        // JS 2: CARROSSEL MISSÃO/VALORES
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('valuesCarousel');
+            if (!carousel) return;
+            
+            const items = carousel.querySelectorAll('.carousel-item');
+            const prevButton = document.querySelector('.carousel-control.prev');
+            const nextButton = document.querySelector('.carousel-control.next');
+            const indicatorsContainer = document.querySelector('.carousel-indicators');
+            let currentIndex = 0;
+
+            function createIndicators() {
+                indicatorsContainer.innerHTML = '';
+                items.forEach((item, index) => {
+                    const indicator = document.createElement('div');
+                    indicator.classList.add('indicator');
+                    if (index === 0) {
+                        indicator.classList.add('active');
+                    }
+                    indicator.addEventListener('click', () => goToSlide(index));
+                    indicatorsContainer.appendChild(indicator);
+                });
+            }
+
+            function goToSlide(index) {
+                if (index < 0) {
+                    index = items.length - 1;
+                } else if (index >= items.length) {
+                    index = 0;
+                }
+
+                currentIndex = index;
+                const offset = -currentIndex * 100;
+                carousel.style.transform = `translateX(${offset}%)`;
+
+                const indicators = indicatorsContainer.querySelectorAll('.indicator');
+                indicators.forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            prevButton.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextButton.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            let autoPlayInterval = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, 5000);
+
+            carousel.closest('.values-carousel-container').addEventListener('mouseenter', () => {
+                clearInterval(autoPlayInterval);
+            });
+            carousel.closest('.values-carousel-container').addEventListener('mouseleave', () => {
+                autoPlayInterval = setInterval(() => {
+                    goToSlide(currentIndex + 1);
+                }, 5000);
+            });
+
+            createIndicators();
+            goToSlide(0);
+        });
+
+        // =========================================================================
+        // JS 3: ANIMAÇÕES GSAP
+        // =========================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Animação do HERO
+            gsap.from(".hero-content h1", {
+                duration: 1.2,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out"
+            });
+
+            gsap.from(".hero-content p", {
+                duration: 1,
+                y: 30,
+                opacity: 0,
+                delay: 0.3,
+                ease: "power2.out"
+            });
+
+            gsap.from(".hero-actions", {
+                duration: 0.8,
+                opacity: 0,
+                scale: 0.8,
+                delay: 0.6,
+                ease: "back.out(1.7)"
+            });
+
+            gsap.from(".hero-img", {
+                duration: 1.5,
+                opacity: 0,
+                x: 50,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+
+            // 2. Animação da Barra de Navegação
+            gsap.from(".site-nav", {
+                duration: 1,
+                y: -100,
+                opacity: 0,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>

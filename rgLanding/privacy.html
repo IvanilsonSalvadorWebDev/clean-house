@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page de Limpeza Profissional</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Nunito&display=swap">
+
+    <style>
+        :root{
+            --gap: 1.25rem;
+            --accent:#2e2808; /* Cor escura base (quase preto) */
+            --dark: #ffffff; /* Cor de texto em fundos escuros */
+            --muted: #c4c4c4; /* Cor para textos secundários */
+            --primary-color: #fad418; /* Cor Primária (Amarelo) */
+            --secondary-color: #ffeb6b; /* Cor Secundária (Amarelo Claro) */
+            --text-dark: #333; /* Cor para texto em fundos claros */
+            --radius: 10px;
+        }
+
+        /* RESET e TIPOGRAFIA */
+        *{box-sizing:border-box}
+        body{
+            font-family: "Fredoka", sans-serif;
+            font-weight: 400; /* Ajustado para melhor leitura */
+            font-style: normal;
+            margin:0; 
+            color: var(--text-dark); /* Cor principal do corpo para fundos claros */ 
+            line-height:1.6;
+        }
+        
+        /* Ajuste do Título H1 para fundos claros */
+        h1, h2, h3, h4 {
+            color: var(--text-dark);
+        }
+
+        /* layout container */
+        .container{max-width:1200px; margin:0 auto; padding:0 1.5rem}
+
+        /* UTILITÁRIO - Remove padding excessivo em section, agora controlado individualmente */
+        /* Removido o section{padding:0} conforme solicitado */
+
+
+        /* ========================================================================= */
+        /* 1. NAV (Barra de Navegação) */
+        /* ========================================================================= */
+
+        header.site-nav{
+            background-color: var(--primary-color);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-row{
+            display:flex; 
+            align-items:center; 
+            justify-content:space-between; 
+            gap:var(--gap);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* logo */
+        .logo{
+            display:flex; 
+            align-items:center; 
+            gap:.5rem; 
+            font-weight:700; 
+            font-size:1.5rem;
+            color: var(--accent);
+        }
+
+        /* nav links DESKTOP */
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-links ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            color: var(--accent);
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(46, 40, 8, 0.1);
+            border-radius: 6px;
+        }
+
+        .nav-links li a i {
+            margin-right: 5px; 
+        }
+
+        /* Botão de Ação */
+        .action-button {
+            background-color: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-left: 15px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .action-button:hover {
+            background-color: #4a410b;
+        }
+
+
+        /* ========================================================================= */
+        /* 2. HERO (Cabeçalho Principal) */
+        /* ========================================================================= */
+
+        .hero-section {
+            /* Define uma altura mínima para dar preenchimento na tela */
+            min-height: 80vh; 
+            display: flex;
+            align-items: center;
+            padding: 0; /* Removido padding vertical */
+            background-color: #f8f8f8;
+        }
+
+        .hero-grid{
+            display:grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap:4rem; /* Aumentado */
+            align-items:center;
+            width: 100%;
+        }
+
+        .hero-content h1{
+            color: var(--primary-color); 
+            font-size:3em; /* Aumentado */
+            margin:0 0 .75rem
+        }
+        
+        .hero-content p{
+            color: var(--text-dark); 
+            margin:0 0 1rem;
+            font-size: 1.1em;
+        }
+        
+        .hero-actions{
+            display:flex; 
+            gap:.75rem; 
+            align-items:center
+        }
+
+        .hero-image-container{
+            display:flex; 
+            justify-content:center;
+        }
+        
+        .hero-img{
+            max-width: 400px; /* Aumentado */ 
+            height:auto; 
+            border-radius:var(--radius); 
+            box-shadow:0 10px 40px rgba(46, 40, 8, 0.1);
+        }
+        
+        .hero-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .hero-button:hover {
+            background-color: #4a410b;
+        }
+
+
+        /* ========================================================================= */
+        /* 3. OFFER (O Que Oferecemos) */
+        /* ========================================================================= */
+
+        .offer-section {
+            padding: 120px 5%; /* Aumentado */
+            background-color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .offer-header {
+            margin-bottom: 50px;
+        }
+
+        .offer-header h2 {
+            font-size: 3em; /* Aumentado */
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .offer-header p {
+            font-size: 1.2em;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .offer-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .offer-card {
+            background-color: #ffffff;
+            padding: 40px; /* Aumentado */
+            border-radius: var(--radius);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            flex-basis: calc(33.333% - 20px);
+            max-width: 350px;
+            min-height: 350px; /* Adicionado para altura mínima */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .offer-icon {
+            font-size: 3em; /* Aumentado */
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .offer-card h3 {
+            font-size: 1.6em; /* Aumentado */
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .offer-card p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .offer-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .offer-link:hover {
+            color: #4a410b;
+        }
+        
+        
+        /* ========================================================================= */
+        /* 4. MISSÃO E VALORES (Carrossel) */
+        /* ========================================================================= */
+        
+        .mission-values-section {
+            padding: 120px 0; /* Aumentado */
+            text-align: center;
+            position: relative;
+        }
+
+        .full-width-bg {
+             /* IMAGEM DE FUNDO (EXEMPLO) - SUBSTITUIR URL */
+            background-image: url('./assets/img/FundoNegro.jpeg'); 
+            background-size: cover;
+            background-position: center center;
+            color: #fff;
+        }
+
+        .full-width-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+
+        .mission-values-content-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .mission-values-section h2 {
+            font-size: 3.5em; /* Aumentado */
+            color: inherit;
+            margin-bottom: 60px;
+        }
+
+        /* Container do Carrossel (Viewport) */
+        .values-carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+        }
+
+        /* Container de Transição */
+        .values-carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Estilo do Item Individual (Slide) */
+        .carousel-item {
+            flex-shrink: 0;
+            width: 100%;
+            padding: 70px; /* Aumentado */
+            text-align: center;
+            min-height: 450px; /* Adicionado para altura mínima */
+        }
+
+        .value-icon {
+            font-size: 4em; /* Aumentado */
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .carousel-item h3 {
+            font-size: 1.8em;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .carousel-item p {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Controles de Navegação (Setas) */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.8em;
+            border-radius: 5px;
+            opacity: 0.8;
+            transition: opacity 0.3s, background-color 0.3s;
+        }
+
+        /* Indicadores (Pontos) */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .indicator.active {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        
+        /* ========================================================================= */
+        /* 5. CONTACTO (Formulário e Imagem) */
+        /* ========================================================================= */
+
+        .contact-section {
+            padding: 120px 5%; /* Aumentado */
+            background-color: #f8f8f8;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 60px; /* Aumentado */
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .contact-form-wrapper {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 2.5em; /* Aumentado */
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .contact-form-wrapper p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            background-color: #fff;
+        }
+
+        .submit-button {
+            padding: 14px 25px;
+            background-color: var(--primary-color);
+            color: var(--accent);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .submit-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .contact-info-wrapper {
+            flex: 1;
+            max-width: 550px;
+            padding-top: 50px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .contact-details i {
+            color: var(--primary-color);
+        }
+        
+        
+        /* ========================================================================= */
+        /* 6. CLIENTES (Exemplo de Grid) */
+        /* ========================================================================= */
+        
+        .clients{
+            text-align: center;
+            padding: 80px 0; /* Aumentado */
+            background-color: #343434;
+            color: white;
+        }
+        .clients h2{
+            font-size: 2.5em; 
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .clients-grid{
+            display:grid; 
+            grid-template-columns:repeat(3,1fr); 
+            gap:30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .client-card{
+            background:#fff; 
+            border-radius:10px; 
+            overflow:hidden; 
+            display:flex; 
+            flex-direction:column; 
+            align-items:stretch; 
+            box-shadow:0 6px 18px rgba(11,18,32,0.1);
+        }
+        
+        .client-card img{
+            width:100%; 
+            height:220px; 
+            object-fit:cover; 
+            display:block;
+            transition:transform .35s ease
+        }
+        
+        .client-card:hover img{
+            transform:scale(1.05)
+        }
+        
+        .client-card figcaption{
+            padding:.8rem 1rem; 
+            font-size:.95rem; 
+            color:var(--accent); 
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* ========================================================================= */
+        /* 7. FOOTER (Rodapé) */
+        /* ========================================================================= */
+
+        .main-footer {
+            background-color: rgb(57, 57, 57);
+            color: #ffffff;
+            padding: 80px 5%; /* Aumentado */
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex-basis: 200px;
+            flex-grow: 1;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        .footer-logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .footer-column h3 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #cccccc;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #bdbdbd;
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.3em;
+            border: 1px solid #ffffff;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--accent);
+        }
+
+
+        /* ========================================================================= */
+        /* 8. RESPONSIVIDADE GERAL */
+        /* ========================================================================= */
+
+        /* NAV MOBILE */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--accent);
+                font-size: 1.8em;
+                cursor: pointer;
+                z-index: 100;
+                order: 1;
+            }
+            
+            .nav-links, .action-button {
+                display: none;
+            }
+
+            .nav-links.active {
+                display: block;
+                position: absolute;
+                top: 65px; 
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary-color);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 90;
+            }
+
+            .nav-links.active ul {
+                flex-direction: column;
+                padding: 0;
+            }
+
+            .nav-links.active li {
+                text-align: center;
+                border-bottom: 1px solid rgba(46, 40, 8, 0.1);
+            }
+            
+            .nav-right.active .action-button {
+                display: block;
+                width: calc(100% - 40px);
+                text-align: center;
+                margin: 10px 20px 20px;
+                padding: 12px;
+                background-color: var(--accent);
+                color: white;
+            }
+            
+            .nav-right:not(.active) .nav-links,
+            .nav-right:not(.active) .action-button {
+                display: none;
+            }
+
+            .nav-right.active {
+                display: block;
+                width: 100%;
+            }
+        }
+
+        /* HERO MOBILE */
+        @media (max-width: 800px){
+            .hero-section {
+                min-height: auto;
+                padding: 60px 0;
+            }
+            
+            .hero-grid{
+                grid-template-columns:1fr; 
+                text-align:center;
+                gap: 2rem;
+            }
+            
+            .hero-content{order:2}
+            .hero-image-container{order:1}
+            
+            .hero-content h1{font-size:2.2em}
+            
+            .hero-actions{justify-content:center}
+        }
+
+        /* OFERTAS MOBILE */
+        @media (max-width: 992px) {
+            .offer-card {
+                flex-basis: calc(50% - 15px); 
+            }
+        }
+
+        @media (max-width: 600px) {
+            .offer-card {
+                flex-basis: 100%;
+            }
+            .offer-header h2 {
+                font-size: 2em;
+            }
+        }
+
+        /* MISSÃO/VALORES MOBILE */
+        @media (max-width: 992px) {
+            .mission-values-section h2 {
+                font-size: 2.5em;
+            }
+            .carousel-item {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mission-values-section h2 {
+                font-size: 2em;
+            }
+            .carousel-item {
+                padding: 30px 20px;
+            }
+            .carousel-control {
+                display: none;
+            }
+            .carousel-indicators {
+                bottom: 10px;
+            }
+        }
+        
+        /* CONTACTO MOBILE */
+        @media (max-width: 900px) {
+            .contact-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .contact-form-wrapper,
+            .contact-info-wrapper {
+                max-width: 100%;
+                padding-top: 0;
+            }
+        }
+
+        /* CLIENTES MOBILE */
+        @media (max-width: 800px){
+            .clients-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width: 480px){
+            .clients-grid{grid-template-columns:1fr}
+        }
+
+        /* FOOTER MOBILE */
+        @media (max-width: 768px) {
+            .footer-column {
+                flex-basis: 45%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container {
+                flex-direction: column;
+            }
+            
+            .footer-column {
+                flex-basis: 100%;
+                padding: 0;
+            }
+            
+            .info-column { order: -1; }
+            .contact-column { order: 1; }
+            
+            .footer-column:not(.info-column) {
+                text-align: center;
+            }
+            
+            .footer-column:not(.info-column) h3::after {
+                margin: 5px auto 0;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-nav">
+        <div class="nav-row">
+            <div class="logo">Meu Site Limpeza</div>
+            
+            <div class="nav-right">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links" id="nav-links">
+                    <ul>
+                        <li><a href="./index.html"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="#offers"><i class="fas fa-hand-holding-box"></i> Serviços</a></li>
+                        <li><a href="#mission"><i class="fas fa-lightbulb"></i> Valores</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#contact" class="action-button">Orçamento Grátis</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="terms-section" id="terms">
+        <div class="container">
+            
+            <header class="terms-header">
+                <h2>Termos e Condições de Utilização</h2>
+                <p class="last-updated">Última atualização: 27 de Novembro de 2025</p>
+            </header>
+    
+            <article class="terms-content">
+                
+                <section class="term-item">
+                    <h3>1. Aceitação dos Termos</h3>
+                    <p>
+                        Ao aceder e utilizar o website **[Nome do Seu Site de Limpeza]** (o "Serviço"), o utilizador aceita e concorda em estar vinculado pelos presentes Termos de Utilização e pela Política de Privacidade. Se não concordar com qualquer parte dos termos, não deve utilizar o Serviço. Estes Termos aplicam-se a todos os visitantes, utilizadores e outros que acedam ou utilizem o Serviço.
+                    </p>
+                </section>
+    
+                <section class="term-item">
+                    <h3>2. Descrição dos Serviços</h3>
+                    <p>
+                        O **[Nome do Seu Site de Limpeza]** fornece informações sobre serviços profissionais de limpeza, orçamentos, planos de agendamento e informações de contacto. Todas as transações financeiras e detalhes de agendamento serão finalizados mediante contrato ou acordo separado.
+                    </p>
+                </section>
+                
+                <section class="term-item">
+                    <h3>3. Propriedade Intelectual</h3>
+                    <p>
+                        O Serviço e o seu conteúdo original, recursos e funcionalidade são e continuarão a ser propriedade exclusiva de **[Nome da Sua Empresa]** e dos seus licenciadores. O nosso website e o seu conteúdo estão protegidos por direitos de autor, marcas comerciais e outras leis de Portugal e de países estrangeiros.
+                    </p>
+                    <p>
+                        O utilizador não pode reproduzir, duplicar, copiar, vender, revender ou explorar qualquer parte do Serviço, uso do Serviço ou acesso ao Serviço sem a nossa permissão expressa por escrito.
+                    </p>
+                </section>
+    
+                <section class="term-item">
+                    <h3>4. Contas de Utilizador</h3>
+                    <p>
+                        Se o Serviço exigir a criação de uma conta, o utilizador é responsável por manter a confidencialidade da sua conta e palavra-passe. O utilizador concorda em notificar imediatamente **[Nome da Sua Empresa]** sobre qualquer uso não autorizado da sua conta. Reservamo-nos o direito de recusar o serviço, encerrar contas ou remover/editar conteúdo a nosso exclusivo critério.
+                    </p>
+                </section>
+    
+                <section class="term-item">
+                    <h3>5. Limitação de Responsabilidade</h3>
+                    <p>
+                        Em nenhuma circunstância **[Nome da Sua Empresa]**, nem os seus diretores, funcionários, parceiros, agentes, fornecedores ou afiliados, serão responsáveis por quaisquer danos indiretos, incidentais, especiais, consequentes ou punitivos, incluindo, sem limitação, perda de lucros, dados, uso, boa vontade ou outras perdas intangíveis.
+                    </p>
+                </section>
+    
+                <section class="term-item">
+                    <h3>6. Lei Aplicável</h3>
+                    <p>
+                        Estes Termos serão regidos e interpretados de acordo com as leis de Portugal, sem levar em conta o seu conflito de disposições legais.
+                    </p>
+                </section>
+    
+                <p class="final-note">
+                    Para quaisquer questões relativas a estes Termos, contacte-nos através do email: **ajuda@meusite.com**.
+                </p>
+    
+            </article>
+        </div>
+    </section>
+</body>
+</html>
